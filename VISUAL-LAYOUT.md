@@ -163,3 +163,22 @@ import { TwinDataRow } from '@twin/ui'
 <TwinDataRow label="制冷机组-01" detail="A/B 温区"
   value={<Badge tone="success">运行</Badge>} />
 ```
+
+## 分析图表与入场动效
+
+在图表库「分析图表」查看 384 / 440px 两档样例。使用包根导出，挂在 TwinSurface 内。组件调用页及 API.md 提供逐图调用。双系列图将 TwinLegend 放在 TwinPanel（contentLayout="chart"）中、主图上方独立成行，按系列顺序标注本期和上期。图表使用当前主题的色阶，只有明确的告警阈值才启用警告和危险语义色。
+
+| 阅读任务 | 组件与数据 |
+| --- | --- |
+| 同单位的柱线对照、逐期查看两列原值 | TwinComparisonChart 的 data 为 {name,v,prev}[]。variant="combo" 本期柱、上期线，"band" 双线间填充并逐列显示两个值。labels 为 [本期,上期]，domain 默认 [0,'auto']。 |
+| 横向点位、单值排名、成对变化 | TwinPointChart 的 variant 为 dot、lollipop 或 slope。data 为 {name,v}[]，slope 还需 prev，左为上期、右为本期。domain 为两端数值，默认 [0,100]，unit 默认 %。非零起点需呈现范围，棒棒糖按零基线比较。 |
+| 按类别及日期交叉查次数 | TwinMatrixChart 的 columns 是列名数组，data 为 {name,values}[]。每行非负次数按列对应，零值为小点，缺值显示 —。可选 threshold 为进入危险等级的下限，设置时附图例。 |
+| 整体构成 | TwinWaffleChart 的 data 为 {name,value}[]，非负原值以累计边界舍入为 100 个点。图例保留原数和实际占比。需要连续精确分段时用 TwinCompositionBar，排名用 TwinRankingPanel。 |
+| 单一完成率及多目标比较 | TwinRadialChart 的 ring、gauge 传百分数 value、短 label 和可选明细 data（{name,value}[]，unit 为明细单位）。mini 和 concentric 用同结构 data 表示多个独立百分数。环厚沿用环图参数，小型进度环和多层进度环沿用进度厚度。过多目标分组展示。 |
+| 多维度得分 | TwinRadarChart 的 data 为至少三项 {name,value}，使用同一百分制，建议 3–6 项短标签。所有百分数传 0–100 的数值。 |
+
+比较图、点图、矩阵和雷达图沿用 TwinChartFrame 的 height、sizing、minHeight、maxHeight、aspectRatio。密集图保留类别、明细与点位，允许在图内滚动。紧凑环组和百点图按内容自然排版。不要为塞入卡片缩小轴文字或挤压间距。
+
+标准样板和分析图表挂载时播放一次，图表库样例首次进入视区播放。按需以业务周期作为 React key 重播，不使用实时时间作为 key。系统开启减少动态效果时直接呈现最终状态。验收时检查动画起止、主题切换、缩放、明细对齐以及两档宽度下的溢出和可达性。
+
+按项目方案的 primaryColor 和 chartPalette 统一设置 TwinSurface 或 TwinViewport。默认同色梯度，彩色模式以主色、辅助色、浅主色、深主色约 6∶3∶2∶1 的视觉权重组织页面。此比例仅指导用色，不能改变数值、排序、扇区和进度比例。单系列用主色，同期对比用 --chart-2 和 --chart-1。多分类依次使用 --chart-2、3、1、4，第五类用辅助色深阶 --chart-5。默认蓝配青，全页只引入一种辅助色。维修、预警等有明确业务语义时才额外引入橙色，不给普通分类随机分配状态色。图例与数据标记共用变量。同一连续序列保持同色，预警、危险、成功等业务语义色独立。验收切换主题及配色后的实际填充、描边、图例和浮层。
