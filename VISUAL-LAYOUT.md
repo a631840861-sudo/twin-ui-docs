@@ -166,7 +166,7 @@ import { TwinDataRow } from '@twin/ui'
 
 ## 分析图表与入场动效
 
-在图表库「分析图表」查看 384 / 440px 两档样例。使用包根导出，挂在 TwinSurface 内。组件调用页及 API.md 提供逐图调用。双系列图将 TwinLegend 放在 TwinPanel（contentLayout="chart"）中、主图上方独立成行，按系列顺序标注本期和上期。图表使用当前主题的色阶，只有明确的告警阈值才启用警告和危险语义色。
+在「组合示例」查看图表。瀑布流按可用宽度分列，验收须覆盖实际列宽以及 384 / 440px 两档参考面板。使用包根导出，挂在 TwinSurface 内。组件调用页及 API.md 提供逐图调用。双系列图将 TwinLegend 放在 TwinPanel（contentLayout="chart"）中、主图上方独立成行，按系列顺序标注本期和上期。图表使用当前主题的色阶，只有明确的告警阈值才启用警告和危险语义色。
 
 | 阅读任务 | 组件与数据 |
 | --- | --- |
@@ -177,7 +177,7 @@ import { TwinDataRow } from '@twin/ui'
 | 单一完成率及多目标比较 | TwinRadialChart 的 ring、gauge 传百分数 value、短 label 和可选明细 data（{name,value}[]，unit 为明细单位）。mini 和 concentric 用同结构 data 表示多个独立百分数。环厚沿用环图参数，小型进度环和多层进度环沿用进度厚度。过多目标分组展示。 |
 | 多维度得分 | TwinRadarChart 的 data 为至少三项 {name,value}，使用同一百分制，建议 3–6 项短标签。所有百分数传 0–100 的数值。 |
 
-比较图、点图、矩阵和雷达图沿用 TwinChartFrame 的 height、sizing、minHeight、maxHeight、aspectRatio。密集图保留类别、明细与点位，允许在图内滚动。紧凑环组和百点图按内容自然排版。不要为塞入卡片缩小轴文字或挤压间距。
+比较图、点图、矩阵和雷达图沿用 TwinChartFrame 的 height、sizing、minHeight、maxHeight、aspectRatio。折线、面积、柱线组合和双线差异带等趋势图必须适配容器，不得出现滚动条。保留所有数据点和提示框，按等步长抽样横轴标签，允许省略尾标。差异带下方明细过密时等距显示，完整值可通过提示框查看。仅密集分类柱图、点图和矩阵等非趋势图可在图内滚动。紧凑环组和百点图按内容自然排版。不要为塞入卡片缩小轴文字或挤压间距。
 
 标准样板和分析图表挂载时播放一次，图表库样例首次进入视区播放。按需以业务周期作为 React key 重播，不使用实时时间作为 key。系统开启减少动态效果时直接呈现最终状态。验收时检查动画起止、主题切换、缩放、明细对齐以及两档宽度下的溢出和可达性。
 
